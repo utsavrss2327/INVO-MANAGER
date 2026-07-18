@@ -191,7 +191,7 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit, onL
           </button>
           
           {showAdvanced && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '1rem', marginTop: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginTop: '0.75rem' }}>
               <div className="form-group">
                 <label htmlFor="stockExpiry">Expiry Date</label>
                 <input
