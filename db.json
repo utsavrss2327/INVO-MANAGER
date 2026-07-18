@@ -1,0 +1,1339 @@
+{
+  "stock": [
+    {
+      "id": 5000,
+      "name": "Bhetki / White Fish Fillet",
+      "qty": 10,
+      "unit": "kg",
+      "threshold": 5
+    },
+    {
+      "id": 5001,
+      "name": "Lemon Juice",
+      "qty": 700,
+      "unit": "ml",
+      "threshold": 400
+    },
+    {
+      "id": 5002,
+      "name": "Ginger-Garlic Paste",
+      "qty": 60,
+      "unit": "grams",
+      "threshold": 50
+    },
+    {
+      "id": 5003,
+      "name": "All-Purpose Flour",
+      "qty": 2.6,
+      "unit": "kg"
+    },
+    {
+      "id": 5004,
+      "name": "Egg Liquid",
+      "qty": 500,
+      "unit": "grams"
+    },
+    {
+      "id": 5005,
+      "name": "Panko Breadcrumbs",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5006,
+      "name": "Salt",
+      "qty": 90,
+      "unit": "grams"
+    },
+    {
+      "id": 5007,
+      "name": "Black Pepper",
+      "qty": 40,
+      "unit": "grams"
+    },
+    {
+      "id": 5008,
+      "name": "Vegetable Oil",
+      "qty": 50,
+      "unit": "liters"
+    },
+    {
+      "id": 5009,
+      "name": "Boneless Chicken Breast",
+      "qty": 3,
+      "unit": "kg"
+    },
+    {
+      "id": 5010,
+      "name": "Buttermilk",
+      "qty": 1.2,
+      "unit": "liters"
+    },
+    {
+      "id": 5011,
+      "name": "Cornstarch",
+      "qty": 300,
+      "unit": "grams"
+    },
+    {
+      "id": 5012,
+      "name": "Garlic Powder",
+      "qty": 30,
+      "unit": "grams"
+    },
+    {
+      "id": 5013,
+      "name": "Paprika",
+      "qty": 30,
+      "unit": "grams"
+    },
+    {
+      "id": 5014,
+      "name": "White Pepper",
+      "qty": 30,
+      "unit": "grams"
+    },
+    {
+      "id": 5015,
+      "name": "Bhetki Fish Fillet",
+      "qty": 3,
+      "unit": "kg"
+    },
+    {
+      "id": 5016,
+      "name": "Mustard Paste (Kasundi)",
+      "qty": 60,
+      "unit": "grams"
+    },
+    {
+      "id": 5017,
+      "name": "Beaten Egg",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5018,
+      "name": "Fine Breadcrumbs",
+      "qty": 1.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5019,
+      "name": "Dark Chocolate (55% Cocoa)",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5020,
+      "name": "Unsalted Butter",
+      "qty": 1.6,
+      "unit": "kg"
+    },
+    {
+      "id": 5021,
+      "name": "Whole Egg",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5022,
+      "name": "Powdered Sugar",
+      "qty": 600,
+      "unit": "grams"
+    },
+    {
+      "id": 5023,
+      "name": "Cocoa Powder",
+      "qty": 100,
+      "unit": "grams"
+    },
+    {
+      "id": 5024,
+      "name": "Fermented Pizza Dough",
+      "qty": 15,
+      "unit": "kg"
+    },
+    {
+      "id": 5025,
+      "name": "Classic Tomato Sauce",
+      "qty": 3.6,
+      "unit": "kg"
+    },
+    {
+      "id": 5026,
+      "name": "Low-Moisture Mozzarella Cheese",
+      "qty": 1.8,
+      "unit": "kg"
+    },
+    {
+      "id": 5027,
+      "name": "Fresh Basil Leaves",
+      "qty": 40,
+      "unit": "grams"
+    },
+    {
+      "id": 5028,
+      "name": "Extra Virgin Olive Oil",
+      "qty": 700,
+      "unit": "ml"
+    },
+    {
+      "id": 5029,
+      "name": "Mozzarella Cheese",
+      "qty": 6.6,
+      "unit": "kg"
+    },
+    {
+      "id": 5030,
+      "name": "Mixed Vegetables (Bell Peppers, Onions, Mushrooms, Sweet Corn)",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5031,
+      "name": "BBQ Infused Tomato Sauce",
+      "qty": 1.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5032,
+      "name": "Smoked BBQ Chicken Cubes",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5033,
+      "name": "Sliced Red Onions",
+      "qty": 300,
+      "unit": "grams"
+    },
+    {
+      "id": 5034,
+      "name": "Spicy Peri Peri Tomato Sauce",
+      "qty": 1.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5035,
+      "name": "Peri Peri Marinated Chicken Strips",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5036,
+      "name": "Sliced Jalapenos",
+      "qty": 300,
+      "unit": "grams"
+    },
+    {
+      "id": 5037,
+      "name": "Mixed Chicken Toppings (Shredded, Sausages, Pepperoni)",
+      "qty": 1.8,
+      "unit": "kg"
+    },
+    {
+      "id": 5038,
+      "name": "Penne / Fettuccine Pasta (Dry)",
+      "qty": 3.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5039,
+      "name": "Heavy Cream",
+      "qty": 4,
+      "unit": "liters"
+    },
+    {
+      "id": 5040,
+      "name": "Grated Parmesan Cheese",
+      "qty": 1,
+      "unit": "kg"
+    },
+    {
+      "id": 5041,
+      "name": "Garlic (Minced)",
+      "qty": 600,
+      "unit": "grams"
+    },
+    {
+      "id": 5042,
+      "name": "Sautéed Broccoli & Mushrooms",
+      "qty": 800,
+      "unit": "grams"
+    },
+    {
+      "id": 5043,
+      "name": "Grilled Chicken Breast Strips",
+      "qty": 1.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5044,
+      "name": "Penne Pasta (Dry)",
+      "qty": 3.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5045,
+      "name": "Canned Plum Tomato Puree",
+      "qty": 6,
+      "unit": "kg"
+    },
+    {
+      "id": 5046,
+      "name": "Dried Red Chili Flakes",
+      "qty": 120,
+      "unit": "grams"
+    },
+    {
+      "id": 5047,
+      "name": "Fresh Parsley (Chopped)",
+      "qty": 160,
+      "unit": "grams"
+    },
+    {
+      "id": 5048,
+      "name": "Black Olives & Sliced Zucchini",
+      "qty": 800,
+      "unit": "grams"
+    },
+    {
+      "id": 5049,
+      "name": "Sautéed Chicken Cubes",
+      "qty": 1.2,
+      "unit": "kg"
+    },
+    {
+      "id": 5050,
+      "name": "Espresso Shot",
+      "qty": 4.8,
+      "unit": "liters"
+    },
+    {
+      "id": 5051,
+      "name": "Chilled Whole Milk",
+      "qty": 5.6,
+      "unit": "liters"
+    },
+    {
+      "id": 5052,
+      "name": "Flavored Syrup (Vanilla / Caramel / Rose)",
+      "qty": 400,
+      "unit": "ml"
+    },
+    {
+      "id": 5053,
+      "name": "Ice Cubes",
+      "qty": 12,
+      "unit": "kg"
+    },
+    {
+      "id": 5054,
+      "name": "Dark Chocolate Sauce",
+      "qty": 500,
+      "unit": "ml"
+    },
+    {
+      "id": 5055,
+      "name": "Fine Ground Espresso Beans",
+      "qty": 720,
+      "unit": "grams"
+    },
+    {
+      "id": 5056,
+      "name": "Hot Water",
+      "qty": 4.2,
+      "unit": "liters"
+    },
+    {
+      "id": 5057,
+      "name": "Steamed Milk",
+      "qty": 4.8,
+      "unit": "liters"
+    },
+    {
+      "id": 5058,
+      "name": "Thick Milk Foam",
+      "qty": 1.2,
+      "unit": "liters"
+    },
+    {
+      "id": 5059,
+      "name": "Thin Milk Foam",
+      "qty": 200,
+      "unit": "ml"
+    },
+    {
+      "id": 5060,
+      "name": "Fresh Lime Wedges",
+      "qty": 400,
+      "unit": "grams"
+    },
+    {
+      "id": 5061,
+      "name": "Mint Leaves",
+      "qty": 100,
+      "unit": "grams"
+    },
+    {
+      "id": 5062,
+      "name": "Simple Sugar Syrup / Green Apple Syrup",
+      "qty": 500,
+      "unit": "ml"
+    },
+    {
+      "id": 5063,
+      "name": "White Carbonated Soda / Sprite",
+      "qty": 3.6,
+      "unit": "liters"
+    },
+    {
+      "id": 5064,
+      "name": "Crushed Ice",
+      "qty": 7,
+      "unit": "kg"
+    },
+    {
+      "id": 5065,
+      "name": "Blue Curaçao Syrup",
+      "qty": 500,
+      "unit": "ml"
+    },
+    {
+      "id": 5066,
+      "name": "Sprite / Clear Soda",
+      "qty": 3.6,
+      "unit": "liters"
+    },
+    {
+      "id": 5067,
+      "name": "Pineapple Juice",
+      "qty": 2.4,
+      "unit": "liters"
+    },
+    {
+      "id": 5068,
+      "name": "Coconut Cream / Simple Syrup",
+      "qty": 300,
+      "unit": "ml"
+    },
+    {
+      "id": 5069,
+      "name": "Lime Juice",
+      "qty": 200,
+      "unit": "ml"
+    },
+    {
+      "id": 5070,
+      "name": "Brewed Black Tea (Cooled)",
+      "qty": 3,
+      "unit": "liters"
+    },
+    {
+      "id": 5071,
+      "name": "Peach Syrup",
+      "qty": 500,
+      "unit": "ml"
+    },
+    {
+      "id": 5072,
+      "name": "Strawberry Puree / Syrup",
+      "qty": 600,
+      "unit": "ml"
+    },
+    {
+      "id": 5073,
+      "name": "Fresh Lemon Juice",
+      "qty": 400,
+      "unit": "ml"
+    },
+    {
+      "id": 5074,
+      "name": "Still Water / Club Soda",
+      "qty": 3,
+      "unit": "liters"
+    },
+    {
+      "id": 5075,
+      "name": "Momo Wrapper Dough",
+      "qty": 4.8,
+      "unit": "kg"
+    },
+    {
+      "id": 5076,
+      "name": "Veg Filling (Cabbage, Carrots, Onion)",
+      "qty": 1.5,
+      "unit": "kg"
+    },
+    {
+      "id": 5077,
+      "name": "Chicken Filling (Minced Chicken, Onions, Ginger, Soy Sauce)",
+      "qty": 1.5,
+      "unit": "kg"
+    },
+    {
+      "id": 5078,
+      "name": "Filling (Veg or Chicken)",
+      "qty": 3,
+      "unit": "kg"
+    },
+    {
+      "id": 5079,
+      "name": "Smokey BBQ Sauce",
+      "qty": 600,
+      "unit": "ml"
+    },
+    {
+      "id": 5080,
+      "name": "Cheese Garlic Topping",
+      "qty": 400,
+      "unit": "grams"
+    }
+  ],
+  "recipes": [
+    {
+      "id": 1000,
+      "name": "Crispy Fish Fingers (5 pcs)",
+      "ingredients": [
+        {
+          "name": "Bhetki / White Fish Fillet",
+          "qty": 125,
+          "unit": "grams"
+        },
+        {
+          "name": "Lemon Juice",
+          "qty": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "Ginger-Garlic Paste",
+          "qty": 3,
+          "unit": "grams"
+        },
+        {
+          "name": "All-Purpose Flour",
+          "qty": 30,
+          "unit": "grams"
+        },
+        {
+          "name": "Egg Liquid",
+          "qty": 25,
+          "unit": "grams"
+        },
+        {
+          "name": "Panko Breadcrumbs",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Salt",
+          "qty": 1,
+          "unit": "grams"
+        },
+        {
+          "name": "Black Pepper",
+          "qty": 1,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 500,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1001,
+      "name": "Chicken Popcorn",
+      "ingredients": [
+        {
+          "name": "Boneless Chicken Breast",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Buttermilk",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "All-Purpose Flour",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Cornstarch",
+          "qty": 15,
+          "unit": "grams"
+        },
+        {
+          "name": "Garlic Powder",
+          "qty": 1.5,
+          "unit": "grams"
+        },
+        {
+          "name": "Paprika",
+          "qty": 1.5,
+          "unit": "grams"
+        },
+        {
+          "name": "Salt",
+          "qty": 1.5,
+          "unit": "grams"
+        },
+        {
+          "name": "White Pepper",
+          "qty": 1.5,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 500,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Crumb Fried Bhetki",
+      "ingredients": [
+        {
+          "name": "Bhetki Fish Fillet",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Mustard Paste (Kasundi)",
+          "qty": 3,
+          "unit": "grams"
+        },
+        {
+          "name": "Lemon Juice",
+          "qty": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "All-Purpose Flour",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Beaten Egg",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Fine Breadcrumbs",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Salt",
+          "qty": 2,
+          "unit": "grams"
+        },
+        {
+          "name": "Black Pepper",
+          "qty": 1,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 500,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Choco Lava Cake",
+      "ingredients": [
+        {
+          "name": "Dark Chocolate (55% Cocoa)",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Unsalted Butter",
+          "qty": 40,
+          "unit": "grams"
+        },
+        {
+          "name": "Whole Egg",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Powdered Sugar",
+          "qty": 30,
+          "unit": "grams"
+        },
+        {
+          "name": "All-Purpose Flour",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Cocoa Powder",
+          "qty": 5,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "name": "Margherita Pizza (Regular)",
+      "ingredients": [
+        {
+          "name": "Fermented Pizza Dough",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Classic Tomato Sauce",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Low-Moisture Mozzarella Cheese",
+          "qty": 90,
+          "unit": "grams"
+        },
+        {
+          "name": "Fresh Basil Leaves",
+          "qty": 2,
+          "unit": "grams"
+        },
+        {
+          "name": "Extra Virgin Olive Oil",
+          "qty": 5,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "name": "Veg Farmhouse Pizza",
+      "ingredients": [
+        {
+          "name": "Fermented Pizza Dough",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Classic Tomato Sauce",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Mozzarella Cheese",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Mixed Vegetables (Bell Peppers, Onions, Mushrooms, Sweet Corn)",
+          "qty": 50,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "name": "BBQ Chicken Pizza",
+      "ingredients": [
+        {
+          "name": "Fermented Pizza Dough",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "BBQ Infused Tomato Sauce",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Mozzarella Cheese",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Smoked BBQ Chicken Cubes",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Sliced Red Onions",
+          "qty": 15,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "name": "Peri Peri Chicken Pizza",
+      "ingredients": [
+        {
+          "name": "Fermented Pizza Dough",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Spicy Peri Peri Tomato Sauce",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Mozzarella Cheese",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Peri Peri Marinated Chicken Strips",
+          "qty": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "Sliced Jalapenos",
+          "qty": 15,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "name": "Chicken Overloaded Pizza",
+      "ingredients": [
+        {
+          "name": "Fermented Pizza Dough",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Classic Tomato Sauce",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Mozzarella Cheese",
+          "qty": 90,
+          "unit": "grams"
+        },
+        {
+          "name": "Mixed Chicken Toppings (Shredded, Sausages, Pepperoni)",
+          "qty": 90,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "name": "Alfredo Pasta (Veg)",
+      "ingredients": [
+        {
+          "name": "Penne / Fettuccine Pasta (Dry)",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Heavy Cream",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "name": "Unsalted Butter",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Grated Parmesan Cheese",
+          "qty": 25,
+          "unit": "grams"
+        },
+        {
+          "name": "Garlic (Minced)",
+          "qty": 5,
+          "unit": "grams"
+        },
+        {
+          "name": "Sautéed Broccoli & Mushrooms",
+          "qty": 40,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "name": "Alfredo Pasta (Chicken)",
+      "ingredients": [
+        {
+          "name": "Penne / Fettuccine Pasta (Dry)",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Heavy Cream",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "name": "Unsalted Butter",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Grated Parmesan Cheese",
+          "qty": 25,
+          "unit": "grams"
+        },
+        {
+          "name": "Garlic (Minced)",
+          "qty": 5,
+          "unit": "grams"
+        },
+        {
+          "name": "Grilled Chicken Breast Strips",
+          "qty": 60,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "name": "Arrabbiata Pasta (Veg)",
+      "ingredients": [
+        {
+          "name": "Penne Pasta (Dry)",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Canned Plum Tomato Puree",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Garlic (Minced)",
+          "qty": 10,
+          "unit": "grams"
+        },
+        {
+          "name": "Dried Red Chili Flakes",
+          "qty": 3,
+          "unit": "grams"
+        },
+        {
+          "name": "Extra Virgin Olive Oil",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Fresh Parsley (Chopped)",
+          "qty": 4,
+          "unit": "grams"
+        },
+        {
+          "name": "Black Olives & Sliced Zucchini",
+          "qty": 40,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "name": "Arrabbiata Pasta (Chicken)",
+      "ingredients": [
+        {
+          "name": "Penne Pasta (Dry)",
+          "qty": 80,
+          "unit": "grams"
+        },
+        {
+          "name": "Canned Plum Tomato Puree",
+          "qty": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "Garlic (Minced)",
+          "qty": 10,
+          "unit": "grams"
+        },
+        {
+          "name": "Dried Red Chili Flakes",
+          "qty": 3,
+          "unit": "grams"
+        },
+        {
+          "name": "Extra Virgin Olive Oil",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Fresh Parsley (Chopped)",
+          "qty": 4,
+          "unit": "grams"
+        },
+        {
+          "name": "Sautéed Chicken Cubes",
+          "qty": 60,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "name": "Iced Vanilla / Caramel / Rose Latte",
+      "ingredients": [
+        {
+          "name": "Espresso Shot",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Chilled Whole Milk",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Flavored Syrup (Vanilla / Caramel / Rose)",
+          "qty": 20,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice Cubes",
+          "qty": 120,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1014,
+      "name": "Iced Chocolate Mocha",
+      "ingredients": [
+        {
+          "name": "Espresso Shot",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Chilled Whole Milk",
+          "qty": 130,
+          "unit": "ml"
+        },
+        {
+          "name": "Dark Chocolate Sauce",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice Cubes",
+          "qty": 120,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "name": "Espresso",
+      "ingredients": [
+        {
+          "name": "Fine Ground Espresso Beans",
+          "qty": 18,
+          "unit": "grams"
+        },
+        {
+          "name": "Hot Water",
+          "qty": 30,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "name": "Americano",
+      "ingredients": [
+        {
+          "name": "Fine Ground Espresso Beans",
+          "qty": 18,
+          "unit": "grams"
+        },
+        {
+          "name": "Hot Water",
+          "qty": 180,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1017,
+      "name": "Cappuccino",
+      "ingredients": [
+        {
+          "name": "Espresso Shot",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Steamed Milk",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Thick Milk Foam",
+          "qty": 60,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "name": "Latte",
+      "ingredients": [
+        {
+          "name": "Espresso Shot",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Steamed Milk",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Thin Milk Foam",
+          "qty": 10,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1019,
+      "name": "Virgin Classic / Green Apple Mojito",
+      "ingredients": [
+        {
+          "name": "Fresh Lime Wedges",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Mint Leaves",
+          "qty": 5,
+          "unit": "grams"
+        },
+        {
+          "name": "Simple Sugar Syrup / Green Apple Syrup",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "White Carbonated Soda / Sprite",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Crushed Ice",
+          "qty": 150,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1020,
+      "name": "Blue Lagoon",
+      "ingredients": [
+        {
+          "name": "Blue Curaçao Syrup",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemon Juice",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Sprite / Clear Soda",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice Cubes",
+          "qty": 120,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1021,
+      "name": "Kraftd Pineapple Slush",
+      "ingredients": [
+        {
+          "name": "Pineapple Juice",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Coconut Cream / Simple Syrup",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Lime Juice",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Crushed Ice",
+          "qty": 200,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1022,
+      "name": "Peach Iced Tea",
+      "ingredients": [
+        {
+          "name": "Brewed Black Tea (Cooled)",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Peach Syrup",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemon Juice",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice Cubes",
+          "qty": 120,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1023,
+      "name": "Strawberry Lemonade",
+      "ingredients": [
+        {
+          "name": "Strawberry Puree / Syrup",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Fresh Lemon Juice",
+          "qty": 20,
+          "unit": "ml"
+        },
+        {
+          "name": "Still Water / Club Soda",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice Cubes",
+          "qty": 120,
+          "unit": "grams"
+        }
+      ]
+    },
+    {
+      "id": 1024,
+      "name": "Fried Momos — Veg (5 pcs)",
+      "ingredients": [
+        {
+          "name": "Momo Wrapper Dough",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Veg Filling (Cabbage, Carrots, Onion)",
+          "qty": 75,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1025,
+      "name": "Fried Momos — Chicken (5 pcs)",
+      "ingredients": [
+        {
+          "name": "Momo Wrapper Dough",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Chicken Filling (Minced Chicken, Onions, Ginger, Soy Sauce)",
+          "qty": 75,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1026,
+      "name": "BBQ Fried Momos (5 pcs)",
+      "ingredients": [
+        {
+          "name": "Momo Wrapper Dough",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Filling (Veg or Chicken)",
+          "qty": 75,
+          "unit": "grams"
+        },
+        {
+          "name": "Smokey BBQ Sauce",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "id": 1027,
+      "name": "Cheese Garlic Fried Momos (5 pcs)",
+      "ingredients": [
+        {
+          "name": "Momo Wrapper Dough",
+          "qty": 60,
+          "unit": "grams"
+        },
+        {
+          "name": "Filling (Veg or Chicken)",
+          "qty": 75,
+          "unit": "grams"
+        },
+        {
+          "name": "Cheese Garlic Topping",
+          "qty": 20,
+          "unit": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ]
+    }
+  ],
+  "history": []
+}
