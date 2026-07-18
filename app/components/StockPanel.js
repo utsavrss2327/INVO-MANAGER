@@ -2,6 +2,8 @@
 
 import { useState, useRef } from 'react';
 
+const LOCATIONS = ['Walk-in Fridge', 'Dry Storage', 'Freezer', 'Bar', 'Prep Station'];
+
 function getStatus(qty, unit, threshold) {
   if (qty <= 0) return { label: 'Out of Stock', cls: 'status-out' };
   
@@ -22,33 +24,69 @@ function getStatus(qty, unit, threshold) {
   return { label: 'In Stock', cls: 'status-good' };
 }
 
-export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
+function getExpiryStatus(expiryDate) {
+  if (!expiryDate) return null;
+  const now = new Date();
+  const expiry = new Date(expiryDate);
+  const diffDays = (expiry - now) / (1000 * 60 * 60 * 24);
+  
+  if (diffDays < 0) return { label: 'Expired', cls: 'expired', icon: '🔴' };
+  if (diffDays <= 3) return { label: `${Math.ceil(diffDays)}d left`, cls: 'expiring-soon', icon: '🟡' };
+  if (diffDays <= 7) return { label: `${Math.ceil(diffDays)}d left`, cls: 'expiring-soon', icon: '🟡' };
+  return { label: `${Math.ceil(diffDays)}d left`, cls: 'fresh', icon: '🟢' };
+}
+
+export default function StockPanel({ active, stock, onAdd, onDelete, onEdit, onLogWaste }) {
   const [name, setName] = useState('');
   const [qty, setQty] = useState('');
   const [unit, setUnit] = useState('');
   const [threshold, setThreshold] = useState('');
+  const [expiryDate, setExpiryDate] = useState('');
+  const [batchId, setBatchId] = useState('');
+  const [location, setLocation] = useState('');
+  const [yieldPercent, setYieldPercent] = useState('');
   const [search, setSearch] = useState('');
+  const [locationFilter, setLocationFilter] = useState('All');
   const [editingId, setEditingId] = useState(null);
   const [editQty, setEditQty] = useState('');
   const [editUnit, setEditUnit] = useState('');
   const [editThreshold, setEditThreshold] = useState('');
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const nameRef = useRef(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const ok = onAdd(name, parseFloat(qty), unit, threshold);
+    const ok = onAdd(name, parseFloat(qty), unit, threshold, {
+      expiryDate: expiryDate || null,
+      batchId: batchId || null,
+      location: location || null,
+      yieldPercent: yieldPercent ? parseFloat(yieldPercent) : null,
+    });
     if (ok) {
       setName('');
       setQty('');
       setUnit('');
       setThreshold('');
+      setExpiryDate('');
+      setBatchId('');
+      setLocation('');
+      setYieldPercent('');
       nameRef.current?.focus();
     }
   };
 
-  const filteredStock = stock.filter((s) =>
-    s.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredStock = stock.filter((s) => {
+    const matchesSearch = s.name.toLowerCase().includes(search.toLowerCase());
+    const matchesLocation = locationFilter === 'All' || (s.location || 'Unassigned') === locationFilter;
+    return matchesSearch && matchesLocation;
+  });
+
+  // Count items per location
+  const locationCounts = { All: stock.length };
+  stock.forEach((s) => {
+    const loc = s.location || 'Unassigned';
+    locationCounts[loc] = (locationCounts[loc] || 0) + 1;
+  });
 
   const startEdit = (item) => {
     setEditingId(item.id);
@@ -140,6 +178,93 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
             Add to Stock
           </button>
         </form>
+
+        {/* Advanced Fields Toggle */}
+        <div style={{ marginTop: '1rem' }}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => setShowAdvanced(!showAdvanced)}
+            style={{ color: 'var(--blue-400)', fontSize: '0.78rem' }}
+          >
+            {showAdvanced ? '▾ Hide' : '▸ Show'} Advanced Options (Expiry, Location, Yield)
+          </button>
+          
+          {showAdvanced && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '1rem', marginTop: '0.75rem' }}>
+              <div className="form-group">
+                <label htmlFor="stockExpiry">Expiry Date</label>
+                <input
+                  type="date"
+                  id="stockExpiry"
+                  value={expiryDate}
+                  onChange={(e) => setExpiryDate(e.target.value)}
+                  style={{
+                    padding: '0.7rem 0.9rem',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border-glass-strong)',
+                    background: 'rgba(0, 0, 0, 0.25)',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'inherit',
+                    fontSize: '0.875rem',
+                    outline: 'none',
+                  }}
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="stockBatch">Batch ID</label>
+                <input
+                  type="text"
+                  id="stockBatch"
+                  placeholder="e.g. BATCH-001"
+                  value={batchId}
+                  onChange={(e) => setBatchId(e.target.value)}
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="stockLocation">Storage Location</label>
+                <select
+                  id="stockLocation"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                >
+                  <option value="">No Location</option>
+                  {LOCATIONS.map((loc) => (
+                    <option key={loc} value={loc}>{loc}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="stockYield">Yield % (optional)</label>
+                <input
+                  type="number"
+                  id="stockYield"
+                  placeholder="e.g. 85"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value={yieldPercent}
+                  onChange={(e) => setYieldPercent(e.target.value)}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Location Filter Chips */}
+      <div className="location-filters">
+        {Object.entries(locationCounts).map(([loc, count]) => (
+          <button
+            key={loc}
+            className={`location-chip${locationFilter === loc ? ' active' : ''}`}
+            onClick={() => setLocationFilter(loc)}
+          >
+            {loc === 'All' ? '📦' : loc === 'Walk-in Fridge' ? '🧊' : loc === 'Dry Storage' ? '🏪' : loc === 'Freezer' ? '❄️' : loc === 'Bar' ? '🍸' : loc === 'Prep Station' ? '🔪' : '📍'}
+            {' '}{loc}
+            <span className="chip-count">{count}</span>
+          </button>
+        ))}
       </div>
 
       {/* Search */}
@@ -185,6 +310,8 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
                   <th>Quantity</th>
                   <th>Unit</th>
                   <th>Limit</th>
+                  <th>Location</th>
+                  <th>Expiry</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -192,9 +319,22 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
               <tbody>
                 {filteredStock.map((item) => {
                   const status = getStatus(item.qty, item.unit, item.threshold);
+                  const expiry = getExpiryStatus(item.expiryDate);
                   return (
                     <tr key={item.id}>
-                      <td className="item-name" data-label="Item Name">{item.name}</td>
+                      <td className="item-name" data-label="Item Name">
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                          <span>{item.name}</span>
+                          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                            {item.yieldPercent && (
+                              <span className="yield-badge">⚖️ {item.yieldPercent}% yield</span>
+                            )}
+                            {item.batchId && (
+                              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>#{item.batchId}</span>
+                            )}
+                          </div>
+                        </div>
+                      </td>
                       <td className="item-qty" data-label="Quantity">
                         {editingId === item.id ? (
                           <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
@@ -325,6 +465,20 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
                           item.threshold !== undefined && item.threshold !== null ? item.threshold : 'Default'
                         )}
                       </td>
+                      <td data-label="Location">
+                        <span style={{ fontSize: '0.8rem', color: item.location ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+                          {item.location || '—'}
+                        </span>
+                      </td>
+                      <td data-label="Expiry">
+                        {expiry ? (
+                          <span className={`expiry-badge ${expiry.cls}`}>
+                            {expiry.icon} {expiry.label}
+                          </span>
+                        ) : (
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>—</span>
+                        )}
+                      </td>
                       <td data-label="Status">
                         <span className={`status ${status.cls}`}>
                           <span className="status-dot" />
@@ -373,6 +527,14 @@ export default function StockPanel({ active, stock, onAdd, onDelete, onEdit }) {
                                 colors="primary:#f1f5f9,secondary:#f1f5f9"
                                 style={{ width: '18px', height: '18px' }}
                               ></lord-icon>
+                            </button>
+                            <button
+                              className="btn btn-ghost"
+                              title="Log waste"
+                              onClick={() => onLogWaste(item)}
+                              style={{ color: 'var(--warning)' }}
+                            >
+                              🗑️
                             </button>
                             <button
                               className="btn btn-ghost danger"

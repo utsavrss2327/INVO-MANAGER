@@ -12,7 +12,7 @@ export default function TabNav({ activeTab, onTabChange }) {
           colors="primary:#ff2e4d,secondary:#f1f5f9"
           style={{ width: '24px', height: '24px' }}
         ></lord-icon>
-        <span>Stock Inventory</span>
+        <span>Stock</span>
       </button>
       <button
         className={`tab-btn${activeTab === 'recipes' ? ' active' : ''}`}
@@ -25,7 +25,33 @@ export default function TabNav({ activeTab, onTabChange }) {
           colors="primary:#ff2e4d,secondary:#f1f5f9"
           style={{ width: '24px', height: '24px' }}
         ></lord-icon>
-        <span>Recipes &amp; Dishes</span>
+        <span>Recipes</span>
+      </button>
+      <button
+        className={`tab-btn${activeTab === 'audit' ? ' active' : ''}`}
+        onClick={() => onTabChange('audit')}
+        id="tabAudit"
+      >
+        <lord-icon
+          src="https://cdn.lordicon.com/jgnvfzqg.json"
+          trigger="hover"
+          colors="primary:#ff2e4d,secondary:#f1f5f9"
+          style={{ width: '24px', height: '24px' }}
+        ></lord-icon>
+        <span>Audit</span>
+      </button>
+      <button
+        className={`tab-btn${activeTab === 'forecast' ? ' active' : ''}`}
+        onClick={() => onTabChange('forecast')}
+        id="tabForecast"
+      >
+        <lord-icon
+          src="https://cdn.lordicon.com/gqzfulcr.json"
+          trigger="hover"
+          colors="primary:#ff2e4d,secondary:#f1f5f9"
+          style={{ width: '24px', height: '24px' }}
+        ></lord-icon>
+        <span>Forecast</span>
       </button>
       <button
         className={`tab-btn${activeTab === 'analytics' ? ' active' : ''}`}

@@ -10,9 +10,10 @@ import ToastContainer from './components/ToastContainer';
 import ConfirmModal from './components/ConfirmModal';
 import Preloader from './components/Preloader';
 import AnalyticsPanel from './components/AnalyticsPanel';
+import AuditPanel from './components/AuditPanel';
+import ForecastPanel from './components/ForecastPanel';
+import WasteLogModal from './components/WasteLogModal';
 import seedRecipes, { generateSeedStock } from './seedRecipes';
-
-// Removed Local-storage helpers
 
 // ---------- Unit conversion helpers ----------
 const UNIT_BASE = { kg: 1000, grams: 1, liters: 1000, ml: 1 };
@@ -40,8 +41,11 @@ export default function Home() {
   const [stock, setStock] = useState([]);
   const [recipes, setRecipes] = useState([]);
   const [history, setHistory] = useState([]);
+  const [wasteLog, setWasteLog] = useState([]);
+  const [auditLog, setAuditLog] = useState([]);
   const [toasts, setToasts] = useState([]);
   const [modal, setModal] = useState(null);
+  const [wasteItem, setWasteItem] = useState(null);
   const [mounted, setMounted] = useState(false);
   const [showPreloader, setShowPreloader] = useState(true);
 
@@ -60,6 +64,8 @@ export default function Home() {
           setRecipes(data.recipes);
           setHistory(data.history || []);
         }
+        setWasteLog(data.wasteLog || []);
+        setAuditLog(data.auditLog || []);
         setMounted(true);
       })
       .catch((err) => {
@@ -74,10 +80,10 @@ export default function Home() {
       fetch('/api/data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ stock, recipes, history }),
+        body: JSON.stringify({ stock, recipes, history, wasteLog, auditLog }),
       }).catch(err => console.error('Failed to save database:', err));
     }
-  }, [stock, recipes, history, mounted]);
+  }, [stock, recipes, history, wasteLog, auditLog, mounted]);
 
   // ---------- Toast helper ----------
   const toast = useCallback((message, type = 'info') => {
@@ -90,7 +96,7 @@ export default function Home() {
 
   // ---------- Stock CRUD ----------
   const addStockItem = useCallback(
-    (name, qty, unit, threshold) => {
+    (name, qty, unit, threshold, extras = {}) => {
       const trimmed = name.trim();
       if (!trimmed || qty <= 0) {
         toast('Please fill in all fields correctly.', 'error');
@@ -111,7 +117,12 @@ export default function Home() {
           updated[idx] = {
             ...existing,
             qty: parseFloat(fromBase(totalBase, existing.unit).toFixed(4)),
-            threshold: threshold !== undefined && threshold !== null && threshold !== '' ? parseFloat(threshold) : existing.threshold
+            threshold: threshold !== undefined && threshold !== null && threshold !== '' ? parseFloat(threshold) : existing.threshold,
+            // Update extras if provided
+            ...(extras.expiryDate !== undefined && { expiryDate: extras.expiryDate || existing.expiryDate }),
+            ...(extras.batchId !== undefined && { batchId: extras.batchId || existing.batchId }),
+            ...(extras.location !== undefined && { location: extras.location || existing.location }),
+            ...(extras.yieldPercent !== undefined && { yieldPercent: extras.yieldPercent || existing.yieldPercent }),
           };
           return updated;
         });
@@ -119,7 +130,17 @@ export default function Home() {
       } else {
         setStock((prev) => [
           ...prev,
-          { id: Date.now(), name: trimmed, qty: parseFloat(qty), unit, threshold: threshold !== undefined && threshold !== null && threshold !== '' ? parseFloat(threshold) : null },
+          {
+            id: Date.now(),
+            name: trimmed,
+            qty: parseFloat(qty),
+            unit,
+            threshold: threshold !== undefined && threshold !== null && threshold !== '' ? parseFloat(threshold) : null,
+            expiryDate: extras.expiryDate || null,
+            batchId: extras.batchId || null,
+            location: extras.location || null,
+            yieldPercent: extras.yieldPercent || null,
+          },
         ]);
         toast(`"${trimmed}" added to stock`, 'success');
       }
@@ -162,9 +183,49 @@ export default function Home() {
     []
   );
 
+  // ---------- Waste Logging ----------
+  const handleLogWaste = useCallback(
+    (wasteEntry) => {
+      // Add to waste log
+      setWasteLog((prev) => [...prev, wasteEntry]);
+
+      // Deduct from stock
+      setStock((prev) => {
+        const updated = [...prev];
+        const idx = updated.findIndex(
+          (s) =>
+            s.name.toLowerCase() === wasteEntry.itemName.toLowerCase() &&
+            unitsCompatible(s.unit, wasteEntry.unit)
+        );
+        if (idx !== -1) {
+          const deduct = toBase(wasteEntry.qty, wasteEntry.unit);
+          const currentBase = toBase(updated[idx].qty, updated[idx].unit);
+          const newBase = Math.max(0, currentBase - deduct);
+          updated[idx] = {
+            ...updated[idx],
+            qty: parseFloat(fromBase(newBase, updated[idx].unit).toFixed(4)),
+          };
+        }
+        return updated;
+      });
+
+      toast(`🗑️ Logged ${wasteEntry.qty} ${wasteEntry.unit} of "${wasteEntry.itemName}" as waste (${wasteEntry.reason})`, 'warning');
+    },
+    [toast]
+  );
+
+  // ---------- Audit Saving ----------
+  const handleSaveAudit = useCallback(
+    (audit) => {
+      setAuditLog((prev) => [...prev, audit]);
+      toast('📋 Stock audit saved! Check the variance report.', 'success');
+    },
+    [toast]
+  );
+
   // ---------- Recipe CRUD ----------
   const addRecipe = useCallback(
-    (name, ingredients) => {
+    (name, ingredients, extras = {}) => {
       const trimmed = name.trim();
       if (!trimmed || ingredients.length === 0) {
         toast('Please provide a dish name and at least one ingredient.', 'error');
@@ -187,9 +248,12 @@ export default function Home() {
             name: i.name.trim(),
             qty: parseFloat(i.qty),
           })),
+          isSubRecipe: extras.isSubRecipe || false,
+          yieldQty: extras.yieldQty || null,
+          yieldUnit: extras.yieldUnit || null,
         },
       ]);
-      toast(`"${trimmed}" recipe saved!`, 'success');
+      toast(`"${trimmed}" ${extras.isSubRecipe ? 'sub-recipe' : 'recipe'} saved!`, 'success');
       return true;
     },
     [toast]
@@ -213,7 +277,7 @@ export default function Home() {
   );
 
   const editRecipe = useCallback(
-    (id, name, ingredients) => {
+    (id, name, ingredients, extras = {}) => {
       const trimmed = name.trim();
       if (!trimmed || ingredients.length === 0) {
         toast('Please provide a dish name and at least one ingredient.', 'error');
@@ -237,6 +301,9 @@ export default function Home() {
                   name: i.name.trim(),
                   qty: parseFloat(i.qty),
                 })),
+                isSubRecipe: extras.isSubRecipe || false,
+                yieldQty: extras.yieldQty || null,
+                yieldUnit: extras.yieldUnit || null,
               }
             : r
         )
@@ -261,14 +328,18 @@ export default function Home() {
             s.name.toLowerCase() === ing.name.toLowerCase() &&
             unitsCompatible(s.unit, ing.unit)
         );
-        const needed = toBase(ing.qty * count, ing.unit);
+
+        // Apply yield percentage: if ingredient has 85% yield, we need more raw material
+        const yieldFactor = stockItem?.yieldPercent ? (100 / stockItem.yieldPercent) : 1;
+        const needed = toBase(ing.qty * count * yieldFactor, ing.unit);
+
         if (!stockItem) {
           shortages.push(`${ing.name} — not in stock`);
         } else {
           const available = toBase(stockItem.qty, stockItem.unit);
           if (available < needed - 0.001) {
             shortages.push(
-              `${ing.name} — need ${(ing.qty * count).toFixed(1)} ${ing.unit}, have ${stockItem.qty} ${stockItem.unit}`
+              `${ing.name} — need ${(ing.qty * count * yieldFactor).toFixed(1)} ${ing.unit} (incl. yield loss), have ${stockItem.qty} ${stockItem.unit}`
             );
           }
         }
@@ -290,7 +361,7 @@ export default function Home() {
       setModal({
         type: 'prepare',
         title: `Prepare ${count}× ${recipe.name}?`,
-        message: `This will deduct the required ingredients from your stock for ${count} serving(s).`,
+        message: `This will deduct the required ingredients from your stock for ${count} serving(s).${recipe.isSubRecipe && recipe.yieldQty ? `\n\nThis will produce ${count * recipe.yieldQty} ${recipe.yieldUnit} of ${recipe.name}.` : ''}`,
         confirmLabel: 'Prepare',
         onConfirm: () => {
           setStock((prev) => {
@@ -302,7 +373,8 @@ export default function Home() {
                   unitsCompatible(s.unit, ing.unit)
               );
               if (idx !== -1) {
-                const deduct = toBase(ing.qty * count, ing.unit);
+                const yieldFactor = updated[idx].yieldPercent ? (100 / updated[idx].yieldPercent) : 1;
+                const deduct = toBase(ing.qty * count * yieldFactor, ing.unit);
                 const currentBase = toBase(updated[idx].qty, updated[idx].unit);
                 const newBase = Math.max(0, currentBase - deduct);
                 updated[idx] = {
@@ -315,6 +387,42 @@ export default function Home() {
             }
             return updated;
           });
+
+          // If this is a sub-recipe, add the yield to stock
+          if (recipe.isSubRecipe && recipe.yieldQty && recipe.yieldUnit) {
+            const yieldAmount = recipe.yieldQty * count;
+            // Check if this sub-recipe product already exists in stock
+            const existingIdx = stock.findIndex(
+              (s) =>
+                s.name.toLowerCase() === recipe.name.toLowerCase() &&
+                unitsCompatible(s.unit, recipe.yieldUnit)
+            );
+            if (existingIdx !== -1) {
+              setStock((prev) => {
+                const updated = [...prev];
+                const existing = updated[existingIdx];
+                const totalBase =
+                  toBase(existing.qty, existing.unit) + toBase(yieldAmount, recipe.yieldUnit);
+                updated[existingIdx] = {
+                  ...existing,
+                  qty: parseFloat(fromBase(totalBase, existing.unit).toFixed(4)),
+                };
+                return updated;
+              });
+            } else {
+              setStock((prev) => [
+                ...prev,
+                {
+                  id: Date.now() + 1,
+                  name: recipe.name,
+                  qty: yieldAmount,
+                  unit: recipe.yieldUnit,
+                  threshold: null,
+                  location: 'Prep Station',
+                },
+              ]);
+            }
+          }
           
           setHistory((prev) => [
             ...prev,
@@ -370,6 +478,7 @@ export default function Home() {
             onAdd={addStockItem}
             onDelete={deleteStockItem}
             onEdit={editStockItem}
+            onLogWaste={(item) => setWasteItem(item)}
           />
           <RecipePanel
             active={activeTab === 'recipes'}
@@ -379,6 +488,18 @@ export default function Home() {
             onDelete={deleteRecipe}
             onEdit={editRecipe}
             onPrepare={prepareDish}
+          />
+          <AuditPanel
+            active={activeTab === 'audit'}
+            stock={stock}
+            history={history}
+            auditLog={auditLog}
+            onSaveAudit={handleSaveAudit}
+          />
+          <ForecastPanel
+            active={activeTab === 'forecast'}
+            stock={stock}
+            history={history}
           />
           <AnalyticsPanel
             active={activeTab === 'analytics'}
@@ -432,6 +553,13 @@ export default function Home() {
           hideCancel={modal.hideCancel}
           onConfirm={modal.onConfirm}
           onCancel={() => setModal(null)}
+        />
+      )}
+      {wasteItem && (
+        <WasteLogModal
+          item={wasteItem}
+          onClose={() => setWasteItem(null)}
+          onSubmit={handleLogWaste}
         />
       )}
     </>

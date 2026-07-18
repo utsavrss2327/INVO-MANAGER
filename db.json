@@ -3,58 +3,58 @@
     {
       "id": 5000,
       "name": "Bhetki / White Fish Fillet",
-      "qty": 10,
+      "qty": 9.875,
       "unit": "kg",
       "threshold": 5
     },
     {
       "id": 5001,
       "name": "Lemon Juice",
-      "qty": 700,
+      "qty": 695,
       "unit": "ml",
       "threshold": 400
     },
     {
       "id": 5002,
       "name": "Ginger-Garlic Paste",
-      "qty": 60,
+      "qty": 57,
       "unit": "grams",
       "threshold": 50
     },
     {
       "id": 5003,
       "name": "All-Purpose Flour",
-      "qty": 2.6,
+      "qty": 2.57,
       "unit": "kg"
     },
     {
       "id": 5004,
       "name": "Egg Liquid",
-      "qty": 500,
+      "qty": 475,
       "unit": "grams"
     },
     {
       "id": 5005,
       "name": "Panko Breadcrumbs",
-      "qty": 1,
+      "qty": 0.95,
       "unit": "kg"
     },
     {
       "id": 5006,
       "name": "Salt",
-      "qty": 90,
+      "qty": 89,
       "unit": "grams"
     },
     {
       "id": 5007,
       "name": "Black Pepper",
-      "qty": 40,
+      "qty": 39,
       "unit": "grams"
     },
     {
       "id": 5008,
       "name": "Vegetable Oil",
-      "qty": 50,
+      "qty": 49.5,
       "unit": "liters"
     },
     {
@@ -1335,5 +1335,62 @@
       ]
     }
   ],
-  "history": []
+  "history": [
+    {
+      "id": 1784355087131,
+      "timestamp": "2026-07-18T06:11:27.131Z",
+      "recipeId": 1000,
+      "recipeName": "Crispy Fish Fingers (5 pcs)",
+      "count": 1,
+      "ingredients": [
+        {
+          "name": "Bhetki / White Fish Fillet",
+          "qtyBase": 125,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Lemon Juice",
+          "qtyBase": 5,
+          "unitBase": "ml"
+        },
+        {
+          "name": "Ginger-Garlic Paste",
+          "qtyBase": 3,
+          "unitBase": "grams"
+        },
+        {
+          "name": "All-Purpose Flour",
+          "qtyBase": 30,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Egg Liquid",
+          "qtyBase": 25,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Panko Breadcrumbs",
+          "qtyBase": 50,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Salt",
+          "qtyBase": 1,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Black Pepper",
+          "qtyBase": 1,
+          "unitBase": "grams"
+        },
+        {
+          "name": "Vegetable Oil",
+          "qtyBase": 500,
+          "unitBase": "ml"
+        }
+      ]
+    }
+  ],
+  "wasteLog": [],
+  "auditLog": []
 }

@@ -19,9 +19,19 @@ export default function RecipePanel({
   const [prepareCounts, setPrepareCounts] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [activeDropdownIdx, setActiveDropdownIdx] = useState(null);
+  const [isSubRecipe, setIsSubRecipe] = useState(false);
+  const [yieldQty, setYieldQty] = useState('');
+  const [yieldUnit, setYieldUnit] = useState('kg');
   const dishRef = useRef(null);
 
   const uniqueStockNames = Array.from(new Set(stock.map((s) => s.name)));
+
+  // Include sub-recipes as available ingredients
+  const subRecipeNames = recipes
+    .filter((r) => r.isSubRecipe)
+    .map((r) => `${r.name} (Sub-Recipe)`);
+  
+  const allAvailableIngredients = [...uniqueStockNames, ...subRecipeNames];
 
   // ---- Ingredient row management ----
   const addIngredientRow = () => {
@@ -41,18 +51,29 @@ export default function RecipePanel({
   // ---- Form submit ----
   const handleSubmit = (e) => {
     e.preventDefault();
+    const extraFields = {
+      isSubRecipe,
+      yieldQty: isSubRecipe && yieldQty ? parseFloat(yieldQty) : null,
+      yieldUnit: isSubRecipe ? yieldUnit : null,
+    };
     if (editingId) {
-      const ok = onEdit(editingId, dishName, ingredients);
+      const ok = onEdit(editingId, dishName, ingredients, extraFields);
       if (ok) {
         setDishName('');
         setIngredients([{ ...EMPTY_INGREDIENT }]);
         setEditingId(null);
+        setIsSubRecipe(false);
+        setYieldQty('');
+        setYieldUnit('kg');
       }
     } else {
-      const ok = onAdd(dishName, ingredients);
+      const ok = onAdd(dishName, ingredients, extraFields);
       if (ok) {
         setDishName('');
         setIngredients([{ ...EMPTY_INGREDIENT }]);
+        setIsSubRecipe(false);
+        setYieldQty('');
+        setYieldUnit('kg');
         dishRef.current?.focus();
       }
     }
@@ -61,6 +82,9 @@ export default function RecipePanel({
   const handleEditClick = (recipe) => {
     setEditingId(recipe.id);
     setDishName(recipe.name);
+    setIsSubRecipe(recipe.isSubRecipe || false);
+    setYieldQty(recipe.yieldQty ? String(recipe.yieldQty) : '');
+    setYieldUnit(recipe.yieldUnit || 'kg');
     // deep copy so we don't accidentally mutate the stored ones
     setIngredients(recipe.ingredients.map(ing => ({ ...ing })));
     dishRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -71,6 +95,9 @@ export default function RecipePanel({
     setEditingId(null);
     setDishName('');
     setIngredients([{ ...EMPTY_INGREDIENT }]);
+    setIsSubRecipe(false);
+    setYieldQty('');
+    setYieldUnit('kg');
   };
 
   // ---- Search ----
@@ -79,6 +106,10 @@ export default function RecipePanel({
     if (r.name.toLowerCase().includes(term)) return true;
     return r.ingredients.some((ing) => ing.name.toLowerCase().includes(term));
   });
+
+  // Separate sub-recipes from normal recipes
+  const normalRecipes = filteredRecipes.filter((r) => !r.isSubRecipe);
+  const subRecipes = filteredRecipes.filter((r) => r.isSubRecipe);
 
   return (
     <section
@@ -110,16 +141,73 @@ export default function RecipePanel({
             />
           </div>
 
+          {/* Sub-Recipe Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+            <div className="toggle-wrapper">
+              <div
+                className={`toggle-switch${isSubRecipe ? ' active' : ''}`}
+                onClick={() => setIsSubRecipe(!isSubRecipe)}
+              >
+                <div className="toggle-knob" />
+              </div>
+              <span className="toggle-label">This is a Sub-Recipe (batch prep)</span>
+            </div>
+
+            {isSubRecipe && (
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Yields:</span>
+                <input
+                  type="number"
+                  placeholder="Qty"
+                  min="0"
+                  step="any"
+                  value={yieldQty}
+                  onChange={(e) => setYieldQty(e.target.value)}
+                  style={{
+                    width: '80px',
+                    padding: '0.4rem 0.6rem',
+                    borderRadius: '6px',
+                    border: '1px solid var(--border-glass-strong)',
+                    background: 'rgba(0,0,0,0.3)',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'inherit',
+                    fontSize: '0.8rem',
+                    outline: 'none',
+                  }}
+                />
+                <select
+                  value={yieldUnit}
+                  onChange={(e) => setYieldUnit(e.target.value)}
+                  style={{
+                    padding: '0.4rem 0.6rem',
+                    borderRadius: '6px',
+                    border: '1px solid var(--border-glass-strong)',
+                    background: 'rgba(0,0,0,0.3)',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'inherit',
+                    fontSize: '0.8rem',
+                    outline: 'none',
+                  }}
+                >
+                  <option value="kg">kg</option>
+                  <option value="grams">grams</option>
+                  <option value="liters">liters</option>
+                  <option value="ml">ml</option>
+                </select>
+              </div>
+            )}
+          </div>
+
           {/* Ingredients Builder */}
           <div className="ingredients-builder">
             <label>Recipe Ingredients</label>
             <div className="ingredients-list" id="ingredientsList">
               {ingredients.map((ing, idx) => {
-                const filteredStocks = uniqueStockNames.filter((n) =>
+                const filteredOptions = allAvailableIngredients.filter((n) =>
                   n.toLowerCase().includes(ing.name.toLowerCase())
                 );
                 const showDropdown =
-                  activeDropdownIdx === idx && filteredStocks.length > 0;
+                  activeDropdownIdx === idx && filteredOptions.length > 0;
 
                 return (
                   <div className="ingredient-row" key={idx}>
@@ -138,15 +226,23 @@ export default function RecipePanel({
                       />
                       {showDropdown && (
                         <ul className="custom-dropdown">
-                          {filteredStocks.slice(0, 8).map((name) => (
+                          {filteredOptions.slice(0, 8).map((name) => (
                             <li
                               key={name}
                               onMouseDown={() => {
-                                updateIngredient(idx, 'name', name);
+                                updateIngredient(idx, 'name', name.replace(' (Sub-Recipe)', ''));
                                 setActiveDropdownIdx(null);
                               }}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                              }}
                             >
-                              {name}
+                              {name.includes('(Sub-Recipe)') && (
+                                <span className="sub-recipe-badge" style={{ padding: '0.1rem 0.35rem', fontSize: '0.6rem' }}>🧪 Sub</span>
+                              )}
+                              {name.replace(' (Sub-Recipe)', '')}
                             </li>
                           ))}
                         </ul>
@@ -259,7 +355,97 @@ export default function RecipePanel({
         />
       </div>
 
-      {/* Recipe Cards */}
+      {/* Sub-Recipes Section */}
+      {subRecipes.length > 0 && (
+        <div className="glass-card table-card" style={{ marginBottom: '1.5rem' }}>
+          <div className="table-header">
+            <h2 className="card-title">
+              🧪 Sub-Recipes (Batch Preps)
+            </h2>
+            <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#a78bfa', borderColor: 'rgba(139, 92, 246, 0.2)' }}>
+              {subRecipes.length} sub-recipe{subRecipes.length !== 1 ? 's' : ''}
+            </span>
+          </div>
+          <div className="recipes-grid">
+            {subRecipes.map((recipe) => {
+              const count = prepareCounts[recipe.id] || 1;
+              return (
+                <div className="recipe-card" key={recipe.id} style={{ borderLeft: '3px solid #a78bfa' }}>
+                  <div className="recipe-card-header">
+                    <div className="recipe-card-title">
+                      <span className="dish-icon" style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1))' }}>🧪</span>
+                      {recipe.name}
+                      <span className="sub-recipe-badge">Sub-Recipe</span>
+                      {recipe.yieldQty && (
+                        <span className="yield-badge">→ {recipe.yieldQty} {recipe.yieldUnit}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="recipe-ingredients">
+                    {recipe.ingredients.map((ing, idx) => (
+                      <span className="ingredient-tag" key={idx}>
+                        {ing.name}:{' '}
+                        <span className="tag-qty">
+                          {ing.qty} {ing.unit}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="recipe-card-actions">
+                    <div className="prepare-count">
+                      <label>Batch:</label>
+                      <input
+                        type="number"
+                        min="1"
+                        value={count}
+                        onChange={(e) =>
+                          setPrepareCounts((prev) => ({
+                            ...prev,
+                            [recipe.id]:
+                              parseInt(e.target.value, 10) || 1,
+                          }))
+                        }
+                      />
+                    </div>
+                    <button
+                      className="btn btn-success btn-sm"
+                      onClick={() => onPrepare(recipe.id, count)}
+                    >
+                      🧪 Make Batch
+                    </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => handleEditClick(recipe)}
+                    >
+                      <lord-icon
+                        src="https://cdn.lordicon.com/wloilxuq.json"
+                        trigger="hover"
+                        colors="primary:#f1f5f9,secondary:#f1f5f9"
+                        style={{ width: '16px', height: '16px' }}
+                      ></lord-icon>
+                      Edit
+                    </button>
+                    <button
+                      className="btn btn-ghost danger btn-sm"
+                      onClick={() => onDelete(recipe.id)}
+                    >
+                      <lord-icon
+                        src="https://cdn.lordicon.com/gsqxdxog.json"
+                        trigger="hover"
+                        colors="primary:#ef4444,secondary:#ef4444"
+                        style={{ width: '16px', height: '16px' }}
+                      ></lord-icon>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Regular Dishes */}
       <div className="glass-card table-card">
         <div className="table-header">
           <h2 className="card-title">
@@ -272,14 +458,14 @@ export default function RecipePanel({
             Saved Dishes
           </h2>
           <span className="badge" id="recipeCount">
-            {filteredRecipes.length} dish
-            {filteredRecipes.length !== 1 ? 'es' : ''}
+            {normalRecipes.length} dish
+            {normalRecipes.length !== 1 ? 'es' : ''}
           </span>
         </div>
 
-        {filteredRecipes.length > 0 ? (
+        {normalRecipes.length > 0 ? (
           <div className="recipes-grid" id="recipesContainer">
-            {filteredRecipes.map((recipe) => {
+            {normalRecipes.map((recipe) => {
               const count = prepareCounts[recipe.id] || 1;
               return (
                 <div className="recipe-card" key={recipe.id}>
